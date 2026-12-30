@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate Business | Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background: #111a2e;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 70px 10%;
+            background: linear-gradient(120deg, #0b1120, #172554);
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            max-width: 750px;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #38bdf8;
+            color: #0b1120;
+            padding: 15px 30px;
+            margin-top: 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            width: fit-content;
+        }
+
+        .services {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 35px;
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #172338;
+            padding: 35px 25px;
+            border-radius: 12px;
+            text-align: left;
+            border: 1px solid #26364e;
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        footer {
+            background: #111a2e;
+            padding: 25px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">ELEVATE.</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/services/">Services</a>
+            <a href="/projects/">Projects</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <p>WELCOME TO ELEVATE BUSINESS</p>
+
+        <h1>Build Your Business <span>Beyond Limits.</span></h1>
+
+        <p>
+            We help businesses grow with innovative technology,
+            creative strategies and modern digital solutions.
+        </p>
+
+        <a href="/services/" class="btn">Explore Our Services</a>
+    </section>
+
+    <section class="services">
+        <h2>What We Do</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Web Development</h3>
+                <p>Creating modern and responsive websites.</p>
+            </div>
+
+            <div class="card">
+                <h3>Digital Marketing</h3>
+                <p>Helping businesses grow online.</p>
+            </div>
+
+            <div class="card">
+                <h3>Business Consulting</h3>
+                <p>Providing smart solutions for business growth.</p>
+            </div>
+
+        </div>
+    </section>
+    <section class="services">
+    <h2>Latest Blog Posts</h2>
+
+    <div class="cards">
+        {% for post in posts %}
+        <div class="card">
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.content }}</p>
+            <small>{{ post.created_at }}</small>
+        </div>
+        {% empty %}
+        <p>No posts available yet.</p>
+        {% endfor %}
+    </div>
+</section>
+
+    <footer>
+        
+        © 2026 Elevate Business. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
